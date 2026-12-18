@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#075c38">
+<meta name="description" content="MALI UTILE : emploi, commerce, éducation, agriculture et services utiles au Mali.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>MALI UTILE V5</title>
+<style>
+:root{--green:#087443;--gold:#f2b93b;--ink:#17251d;--muted:#6d7b72;--line:#e1e9e3;--paper:#f5f8f5;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--paper);color:var(--ink)}
+header{background:var(--green);color:white;padding:14px max(16px,calc((100% - 1080px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.5px}.logo{background:var(--gold);color:#173d29;border-radius:12px;width:40px;height:40px;display:grid;place-items:center}.brand small{display:block;font-size:9px;letter-spacing:1px;opacity:.8}
+nav{display:flex;gap:6px;flex-wrap:wrap}nav button{border:0;background:transparent;color:white;padding:9px 11px;border-radius:9px;cursor:pointer;font-weight:650}nav button:hover,nav button.active{background:#ffffff24}
+main{max-width:1080px;margin:auto;padding:22px 16px 60px}.hero{background:linear-gradient(120deg,#075c38,#0b8952);color:white;border-radius:22px;padding:clamp(22px,5vw,42px);margin-bottom:22px}.eyebrow{font-size:11px;color:#ffdc83;letter-spacing:1.5px;font-weight:800}.hero h1{font-size:clamp(32px,6vw,54px);line-height:1.03;margin:12px 0;max-width:650px;letter-spacing:-1.8px}.hero p{max-width:620px;color:#e0f1e7;line-height:1.6}.search{display:flex;gap:8px;max-width:600px}.search input{flex:1;min-width:0;border:0;border-radius:10px;padding:13px}.btn{border:0;border-radius:10px;background:var(--gold);color:#173d29;padding:12px 16px;font-weight:800;cursor:pointer}.btn.green{background:var(--green);color:white}.btn.light{background:#e9f3ed;color:#075d39}.btn:disabled{opacity:.5;cursor:not-allowed}
+h2{font-size:23px;margin:28px 0 6px}.sub{color:var(--muted);font-size:13px;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.tile,.card{background:white;border:1px solid var(--line);border-radius:16px;padding:17px}.tile{cursor:pointer;text-align:left;color:inherit}.tile:hover{border-color:var(--green);transform:translateY(-1px)}.ico{font-size:25px;margin-bottom:9px}.tile b{display:block;margin-bottom:5px}.tile small{color:var(--muted);line-height:1.45}.section{display:none}.section.active{display:block}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.field{display:grid;gap:6px;margin:10px 0;flex:1;min-width:180px}.field label{font-size:12px;font-weight:750}.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid #d8e2da;border-radius:10px;background:white;color:var(--ink);font:inherit}.field textarea{min-height:88px;resize:vertical}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tabs button{border:1px solid var(--line);background:white;padding:9px 13px;border-radius:20px;cursor:pointer}.tabs button.active{background:var(--green);color:white;border-color:var(--green)}.notice{padding:13px 15px;background:#fff6dc;border:1px solid #efd99a;color:#5a4818;border-radius:12px;font-size:12px;line-height:1.5;margin:14px 0}.listing{display:grid;gap:10px;margin-top:14px}.listing article{background:white;border:1px solid var(--line);border-radius:14px;padding:15px}.listing article h3{font-size:16px;margin:0 0 6px}.listing p{font-size:13px;color:var(--muted);margin:5px 0;line-height:1.5}.tag{display:inline-block;background:#eaf4ed;color:#075d39;border-radius:20px;padding:4px 8px;font-size:10px;font-weight:800}.hidden{display:none!important}.authbox{max-width:520px;margin:auto}.footer{text-align:center;border-top:1px solid var(--line);padding:25px;color:var(--muted);font-size:12px;margin-top:32px}.userpill{font-size:12px;background:#ffffff20;padding:8px 10px;border-radius:20px}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.search{flex-direction:column}.search .btn{width:100%}header{align-items:flex-start}nav{width:100%}}
+@media(max-width:400px){.grid{gap:8px}.tile{padding:12px}}
+
+/* Paramètres V4 */
+.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.setting-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.setting-row:last-child{border-bottom:0}
+.setting-row small{display:block;color:var(--muted);margin-top:3px;line-height:1.4}
+.switch{width:48px;height:28px;accent-color:var(--green);flex:none}
+.settings-card{background:white;border:1px solid var(--line);border-radius:16px;padding:16px}
+.settings-card h3{margin:0 0 8px}
+body.dark{--ink:#edf5ef;--muted:#aab8ae;--line:#34483b;--paper:#101a14;--white:#18251d;background:var(--paper);color:var(--ink)}
+body.dark .tile,body.dark .card,body.dark .listing article,body.dark .settings-card{background:#18251d;color:var(--ink);border-color:var(--line)}
+body.dark .field input,body.dark .field select,body.dark .field textarea,body.dark .tabs button{background:#223329;color:var(--ink);border-color:var(--line)}
+body.dark .tabs button.active{background:var(--green);color:white}
+body.dark .notice{background:#3a321b;color:#f8e8b7;border-color:#66552a}
+@media(max-width:520px){.settings-grid{grid-template-columns:1fr}}
+
+
+/* Interface modernisée V5 */
+:root{--green:#075c38;--gold:#f4c451;--paper:#f3f7f4;--line:#dce8df}
+body{background:radial-gradient(circle at 10% 0%,#e5f4e9 0,transparent 30%),var(--paper);line-height:1.5}
+header{position:sticky;top:0;z-index:20;box-shadow:0 5px 22px #092f1b20;backdrop-filter:blur(12px)}
+.brand{font-size:15px}.logo{box-shadow:0 5px 14px #0002;font-size:15px}
+nav{overflow-x:auto;max-width:100%;scrollbar-width:thin;flex-wrap:nowrap}nav button{white-space:nowrap;font-size:13px}
+main{padding-top:26px}.hero{box-shadow:0 14px 36px #075c3820;position:relative;overflow:hidden}.hero:after{content:'🇲🇱';position:absolute;right:25px;bottom:8px;font-size:clamp(55px,12vw,105px);opacity:.14;pointer-events:none}
+.tile,.card,.settings-card,.listing article{box-shadow:0 6px 20px #102b1a08;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.tile:hover,.listing article:hover{transform:translateY(-3px);box-shadow:0 12px 25px #102b1a12}
+.btn{box-shadow:0 4px 12px #0b3d2315;transition:transform .15s ease}.btn:active{transform:scale(.98)}
+input,select,textarea,button{font:inherit}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #eabf4a;outline-offset:2px}
+.install-cta{display:none;border:1px solid #ffffff70;background:#ffffff18;color:white;border-radius:10px;padding:9px 12px;font-weight:750;cursor:pointer}
+.install-cta.visible{display:inline-flex;align-items:center;gap:7px}
+.footer{line-height:1.7}
+@media(max-width:700px){header{padding:10px 12px;gap:8px}nav{order:3;padding-bottom:2px}.userpill{margin-left:auto}main{padding:16px 12px 40px}.hero{border-radius:18px}.hero:after{right:12px;bottom:12px}.grid{gap:10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+body.dark{background:var(--paper)}
+
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">MU</div><div>MALI UTILE<small>MC DIGITAL GROUP · V5</small></div></div>
+ <nav>
+  <button class="active" data-go="home">Accueil</button><button data-go="assistant">Assistant</button><button data-go="jobs">Emploi</button><button data-go="market">Marché</button><button data-go="learn">Éducation</button><button data-go="account">Mon compte</button><button data-go="settings">⚙️ Paramètres</button>
+ </nav>
+ <div id="userBadge" class="userpill">Visiteur</div><button id="installAppBtn" class="install-cta" type="button">⬇ Installer</button>
+</header>
+<main>
+<section id="home" class="section active">
+ <div class="hero"><div class="eyebrow">UNE PLATEFORME PENSÉE POUR LE MALI 🇲🇱</div><h1>Les opportunités du Mali, plus proches de vous.</h1><p>Emploi, commerce, apprentissage et initiatives locales : un espace commun pour trouver des ressources utiles et partager des annonces.</p><div class="search"><input id="globalSearch" placeholder="Rechercher une annonce ou un service"><button class="btn" onclick="searchAll()">Rechercher</button></div></div>
+ <h2>Découvrir les services</h2><p class="sub">Consulte librement. Crée un compte pour publier une annonce.</p>
+ <div class="grid">
+  <button class="tile" onclick="go('assistant')"><div class="ico">🤖</div><b>Assistant malin</b><small>Obtenir des conseils pratiques pour tes besoins.</small></button>
+  <button class="tile" onclick="go('jobs')"><div class="ico">💼</div><b>Emploi & stages</b><small>Consulter les annonces et opportunités.</small></button>
+  <button class="tile" onclick="go('market')"><div class="ico">🛍️</div><b>Marché malien</b><small>Découvrir les produits et services locaux.</small></button>
+  <button class="tile" onclick="go('learn')"><div class="ico">📚</div><b>Éducation</b><small>Conseils pour apprendre et préparer les concours.</small></button>
+  <button class="tile" onclick="go('agri')"><div class="ico">🌱</div><b>Agriculture</b><small>Ressources et repères pour producteurs.</small></button>
+  <button class="tile" onclick="go('transport')"><div class="ico">🚌</div><b>Transport</b><small>Préparer un déplacement.</small></button>
+  <button class="tile" onclick="go('info')"><div class="ico">📰</div><b>Informations utiles</b><small>Conseils pour vérifier les démarches.</small></button>
+ </div>
+ <div class="notice"><b>Règle de la plateforme :</b> la consultation est ouverte à tous. Un compte est nécessaire pour publier. Les annonces de démonstration sont clairement signalées et ne représentent pas des offres vérifiées.</div>
+</section>
+
+<section id="assistant" class="section">
+ <h2>🤖 Assistant malin – MALI UTILE</h2>
+ <p class="sub">Choisis ton besoin et décris brièvement ta situation. L'assistant te proposera des premières étapes concrètes.</p>
+ <div class="card">
+  <div class="field"><label>De quoi as-tu besoin ?</label><select id="helpTopic"><option value="emploi">Trouver un emploi ou un stage</option><option value="etudes">Études et préparation aux concours</option><option value="commerce">Lancer une petite activité</option><option value="agriculture">Agriculture</option><option value="arnaque">Vérifier une annonce ou éviter une arnaque</option><option value="numerique">Utiliser le numérique</option></select></div>
+  <div class="field"><label>Explique ton besoin (facultatif)</label><textarea id="helpDetails" placeholder="Ex. Je cherche un stage à Bamako dans la comptabilité..."></textarea></div>
+  <button class="btn green" onclick="getAdvice()">Obtenir mes conseils</button>
+  <div id="adviceResult" class="notice hidden" aria-live="polite"></div>
+ </div>
+ <div class="card" style="margin-top:12px"><b>Conseil important</b><p class="sub">Ne partage jamais ton mot de passe, ton code secret, tes coordonnées bancaires ou une photo de tes documents personnels dans une demande publique. Vérifie les informations importantes auprès d'un service officiel.</p></div>
+</section>
+
+<section id="jobs" class="section">
+ <h2>💼 Emploi & stages</h2><p class="sub">Consulte les annonces. Vérifie toujours l'employeur et les conditions avant de candidater.</p>
+ <div class="row"><button class="btn green" onclick="publish('emploi')">+ Publier une offre</button><span class="sub">Publication réservée aux membres connectés.</span></div>
+ <div id="jobList" class="listing"></div>
+</section>
+<section id="market" class="section">
+ <h2>🛍️ Marché malien</h2><p class="sub">Découvre les produits, commerces et services proposés par les membres.</p>
+ <button class="btn green" onclick="publish('commerce')">+ Présenter mon activité</button><div id="marketList" class="listing"></div>
+</section>
+<section id="learn" class="section">
+ <h2>📚 Éducation & concours</h2><p class="sub">Des repères simples pour organiser tes révisions.</p>
+ <div class="card"><h3>Prépare ta séance</h3><div class="row"><div class="field"><label>Matière</label><select id="subject"><option>Mathématiques</option><option>Économie</option><option>Français</option><option>Anglais</option><option>Culture générale</option></select></div><div class="field"><label>Objectif</label><input id="study" placeholder="Ex. réviser 30 minutes"></div></div><button class="btn green" onclick="studyPlan()">Créer mon objectif</button><p id="studyResult" class="sub"></p></div>
+</section>
+<section id="agri" class="section"><h2>🌱 Agriculture</h2><p class="sub">Repères à discuter avec les services agricoles locaux.</p><div class="card"><b>Avant une campagne agricole</b><p class="sub">Vérifier le calendrier saisonnier de sa zone, la disponibilité de l'eau, la qualité des semences, l'état du sol et les conseils techniques locaux.</p></div></section>
+<section id="transport" class="section"><h2>🚌 Transport</h2><p class="sub">Prépare ton trajet et confirme les informations auprès du transporteur.</p><div class="card"><div class="row"><div class="field"><label>Départ</label><input id="from" placeholder="Ville de départ"></div><div class="field"><label>Destination</label><input id="to" placeholder="Ville d'arrivée"></div></div><button class="btn green" onclick="trip()">Préparer le trajet</button><p id="tripResult" class="sub"></p></div></section>
+<section id="info" class="section"><h2>📰 Informations utiles</h2><p class="sub">Quelques réflexes pour éviter les erreurs et les arnaques.</p><div class="listing"><article><h3>Vérifier une annonce</h3><p>Confirme l'identité de l'organisme via son site ou ses coordonnées officielles.</p></article><article><h3>Vérifier les frais</h3><p>Ne paie pas sur la base d'un message non vérifié. Demande un reçu officiel.</p></article><article><h3>Protéger ses données</h3><p>Ne publie jamais ton mot de passe, code secret ou pièce d'identité dans une annonce publique.</p></article></div></section>
+
+<section id="account" class="section">
+ <div class="authbox card"><h2>👤 Mon compte</h2><p class="sub">La consultation est libre. Un compte est nécessaire pour publier des annonces.</p>
+ <div id="authForms"><div class="tabs"><button class="active" id="tabRegister" onclick="authTab('register')">Créer un compte</button><button id="tabLogin" onclick="authTab('login')">Connexion</button></div>
+ <div id="registerForm"><div class="field"><label>Nom affiché</label><input id="regName" placeholder="Ton nom ou nom commercial"></div><div class="field"><label>Adresse e-mail</label><input id="regEmail" type="email" placeholder="exemple@email.com"></div><div class="field"><label>Mot de passe de démonstration</label><input id="regPass" type="password" placeholder="Choisis un mot de passe"></div><button class="btn green" onclick="register()">Créer mon compte</button></div>
+ <div id="loginForm" class="hidden"><div class="field"><label>Adresse e-mail</label><input id="loginEmail" type="email"></div><div class="field"><label>Mot de passe</label><input id="loginPass" type="password"></div><button class="btn green" onclick="login()">Se connecter</button></div>
+ </div><div id="accountState" class="hidden"><p id="welcome"></p><button class="btn light" onclick="logout()">Se déconnecter</button></div>
+ <div class="notice">Version de démonstration : les comptes et annonces sont enregistrés uniquement dans le navigateur de cet appareil. N'utilise pas de vrai mot de passe. Pour un lancement public, il faudra un serveur sécurisé, une base de données, une politique de confidentialité et une modération.</div></div>
+</section>
+
+
+<section id="settings" class="section">
+ <h2>⚙️ Paramètres</h2>
+ <p class="sub">Personnalise ton expérience MALI UTILE. Les réglages de cette démonstration restent sur cet appareil.</p>
+ <div class="settings-grid">
+  <div class="settings-card">
+   <h3>👤 Mon profil</h3>
+   <p class="sub">Gère le nom affiché dans l'application.</p>
+   <div class="field"><label>Nom affiché</label><input id="settingsName" placeholder="Ton nom ou nom commercial"></div>
+   <button class="btn green" onclick="saveProfileSettings()">Enregistrer le profil</button>
+   <p id="profileSettingsMsg" class="sub" aria-live="polite"></p>
+  </div>
+  <div class="settings-card">
+   <h3>🌍 Langue</h3>
+   <p class="sub">Choisis la langue de l'interface.</p>
+   <div class="field"><label>Langue</label><select id="languageSetting" onchange="saveLanguageSetting()"><option value="fr">Français</option><option value="bm">Bamanankan (bientôt disponible)</option></select></div>
+   <p id="languageSettingMsg" class="sub">Le français est actuellement disponible. La traduction complète en bambara sera ajoutée dans une prochaine version.</p>
+  </div>
+  <div class="settings-card">
+   <h3>🌙 Apparence</h3>
+   <div class="setting-row"><div><b>Mode sombre</b><small>Réduit la luminosité de l'interface.</small></div><input class="switch" id="darkSetting" type="checkbox" onchange="saveDarkSetting()"></div>
+  </div>
+  <div class="settings-card">
+   <h3>🔔 Notifications</h3>
+   <div class="setting-row"><div><b>Alertes dans l'application</b><small>Afficher des rappels locaux de démonstration.</small></div><input class="switch" id="notifySetting" type="checkbox" onchange="saveNotifySetting()"></div>
+   <p id="notifySettingMsg" class="sub">Aucune notification système n'est envoyée dans cette version.</p>
+  </div>
+  <div class="settings-card">
+   <h3>🔐 Confidentialité et sécurité</h3>
+   <p class="sub">Protège tes informations : ne publie pas de mot de passe, code secret, document d'identité ou coordonnées bancaires.</p>
+   <button class="btn light" onclick="showPrivacyInfo()">Voir les conseils de sécurité</button>
+   <p id="privacyInfo" class="sub" aria-live="polite"></p>
+  </div>
+  <div class="settings-card">
+   <h3>🆘 Aide et assistance</h3>
+   <p class="sub">Explique le problème rencontré pour préparer un signalement.</p>
+   <div class="field"><label>Ton message</label><textarea id="supportMessage" placeholder="Décris le problème, sans données personnelles sensibles."></textarea></div>
+   <button class="btn green" onclick="prepareSupportMessage()">Préparer mon signalement</button>
+   <p id="supportResult" class="sub" aria-live="polite"></p>
+  </div>
+ </div>
+ <div class="settings-card" style="margin-top:12px">
+  <h3>ℹ️ À propos de MALI UTILE</h3>
+  <p class="sub">MALI UTILE est un projet de MC DIGITAL GROUP conçu pour faciliter l'accès aux ressources utiles, aux opportunités et aux initiatives locales au Mali.</p>
+  <p><b>Slogan :</b> Le Mali avance grâce au numérique.</p>
+  <p class="sub">Version 4 — prototype de démonstration. Les annonces et comptes ne sont pas encore partagés entre les utilisateurs.</p>
+ </div>
+</section>
+
+<section id="publish" class="section"><button class="btn light" onclick="go(lastSection)">← Retour</button><h2 id="publishTitle">Publier une annonce</h2><p class="sub">Les champs obligatoires sont indiqués. N'ajoute pas d'informations personnelles sensibles.</p><div class="card">
+ <div class="field"><label>Titre de l'annonce</label><input id="postTitle" placeholder="Ex. Recherche assistant comptable"></div>
+ <div class="row"><div class="field"><label>Catégorie</label><select id="postCategory"><option>Emploi</option><option>Stage</option><option>Commerce</option><option>Service</option></select></div><div class="field"><label>Ville / région</label><input id="postLocation" placeholder="Ex. Bamako"></div></div>
+ <div class="field"><label>Description</label><textarea id="postDescription" placeholder="Décris clairement l'offre, le produit ou le service…"></textarea></div>
+ <div class="field"><label>Contact public (facultatif)</label><input id="postContact" placeholder="Contact professionnel à afficher"></div>
+ <button class="btn green" onclick="submitPost()">Envoyer pour publication</button><p id="postMessage" class="sub"></p>
+ </div></section>
+ <footer class="footer">© 2026 MALI UTILE · Un projet MC DIGITAL GROUP · Prototype de démonstration non officiel</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);let currentUser=null,lastSection='home';
+const demoJobs=[{title:'Exemple : assistant administratif',category:'Emploi',location:'Bamako',description:'Annonce fictive de démonstration. Aucune candidature réelle.',owner:'MALI UTILE',demo:true}];
+const demoMarket=[{title:'Exemple : boutique de quartier',category:'Commerce',location:'Niamana',description:'Fiche fictive pour montrer comment présenter une activité locale.',owner:'MALI UTILE',demo:true}];
+let posts=JSON.parse(localStorage.getItem('mu_posts')||'[]');
+function go(id){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.go===id));if(id==='jobs')renderList('jobList','emploi');if(id==='market')renderList('marketList','commerce');window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+function updateUser(){ $('userBadge').textContent=currentUser?'Connecté : '+currentUser.name:'Visiteur';$('authForms').classList.toggle('hidden',!!currentUser);$('accountState').classList.toggle('hidden',!currentUser);if(currentUser)$('welcome').textContent='Bienvenue, '+currentUser.name+' ! Tu peux maintenant publier des annonces.';}
+function register(){let name=$('regName').value.trim(),email=$('regEmail').value.trim().toLowerCase(),pass=$('regPass').value;if(!name||!email||pass.length<6){alert('Renseigne ton nom, un e-mail valide et un mot de passe de démonstration de 6 caractères minimum.');return;}let users=JSON.parse(localStorage.getItem('mu_users')||'[]');if(users.some(u=>u.email===email)){alert('Un compte avec cet e-mail existe déjà sur cet appareil.');return;}users.push({name,email,pass});localStorage.setItem('mu_users',JSON.stringify(users));currentUser={name,email};updateUser();alert('Compte de démonstration créé sur cet appareil.');}
+function login(){let email=$('loginEmail').value.trim().toLowerCase(),pass=$('loginPass').value;let u=JSON.parse(localStorage.getItem('mu_users')||'[]').find(x=>x.email===email&&x.pass===pass);if(!u){alert('Identifiants non reconnus sur cet appareil.');return;}currentUser={name:u.name,email:u.email};updateUser();}
+function logout(){currentUser=null;updateUser();}
+function authTab(t){$('registerForm').classList.toggle('hidden',t!=='register');$('loginForm').classList.toggle('hidden',t!=='login');$('tabRegister').classList.toggle('active',t==='register');$('tabLogin').classList.toggle('active',t==='login');}
+function publish(type){if(!currentUser){alert('Connecte-toi ou crée un compte pour publier.');go('account');return;}lastSection=type==='emploi'?'jobs':'market';$('postCategory').value=type==='emploi'?'Emploi':'Commerce';$('publishTitle').textContent=type==='emploi'?'Publier une offre d’emploi':'Présenter une activité';$('postMessage').textContent='';go('publish');}
+function submitPost(){if(!currentUser){alert('Connexion requise.');go('account');return;}let title=$('postTitle').value.trim(),category=$('postCategory').value,location=$('postLocation').value.trim(),description=$('postDescription').value.trim(),contact=$('postContact').value.trim();if(!title||!location||!description){alert('Complète le titre, la localité et la description.');return;}posts.unshift({title,category,location,description,contact,owner:currentUser.name,date:new Date().toLocaleDateString('fr-FR'),demo:false});localStorage.setItem('mu_posts',JSON.stringify(posts));$('postMessage').textContent='Annonce enregistrée sur cet appareil pour la démonstration.';$('postTitle').value='';$('postLocation').value='';$('postDescription').value='';$('postContact').value='';setTimeout(()=>go(lastSection),700);}
+function renderList(target,type){let all=(type==='emploi'?demoJobs:demoMarket).concat(posts.filter(p=>type==='emploi'?['Emploi','Stage'].includes(p.category):['Commerce','Service'].includes(p.category)));let el=$(target);el.replaceChildren();if(!all.length){el.textContent='Aucune annonce pour le moment.';return;}all.forEach(p=>{let a=document.createElement('article'),h=document.createElement('h3'),tag=document.createElement('span'),loc=document.createElement('p'),desc=document.createElement('p'),owner=document.createElement('p');h.textContent=p.title;tag.className='tag';tag.textContent=p.demo?'EXEMPLE FICTIF':p.category;loc.textContent='📍 '+p.location;desc.textContent=p.description;owner.textContent='Publié par '+p.owner+(p.date?' · '+p.date:'');a.append(h,tag,loc,desc,owner);if(p.contact){let c=document.createElement('p');c.textContent='Contact public : '+p.contact;a.append(c);}el.append(a);});}
+
+function getAdvice(){
+ const topic=$('helpTopic').value, details=$('helpDetails').value.trim();
+ const advice={
+  emploi:`1. Prépare un CV simple avec tes études, compétences et expériences.
+2. Définis le domaine et la ville recherchés.
+3. Consulte les annonces, puis vérifie l'identité de l'employeur.
+4. Ne paie jamais pour obtenir une promesse d'embauche.`,
+  etudes:`1. Choisis un concours ou un objectif précis.
+2. Rassemble le programme officiel et des épreuves fiables.
+3. Organise de courtes séances régulières.
+4. Corrige tes exercices et vérifie les dates auprès de l'organisme officiel.`,
+  commerce:`1. Identifie un besoin réel dans ton quartier.
+2. Commence avec un service simple et peu coûteux.
+3. Calcule tes dépenses et ton prix avant de vendre.
+4. Présente clairement ton offre et demande l'avis des premiers clients.`,
+  agriculture:`1. Identifie ta zone et la saison agricole.
+2. Demande conseil au service agricole local sur les semences et les pratiques adaptées.
+3. Évalue l'eau, le sol, les coûts et les débouchés.
+4. Note les dépenses et les résultats de la campagne.`,
+  arnaque:`1. Vérifie l'organisme par ses coordonnées officielles.
+2. Méfie-toi des promesses de gains garantis et des demandes de paiement urgentes.
+3. Ne communique aucun code secret ou mot de passe.
+4. En cas de doute, ne paie pas et demande conseil à une personne de confiance.`,
+  numerique:`1. Utilise un mot de passe différent pour chaque compte important.
+2. Active la vérification en deux étapes quand elle est proposée.
+3. Mets ton téléphone et tes applications à jour.
+4. Évite les liens et fichiers envoyés par des inconnus.`
+ };;
+ const extra=details?'\n\nTa situation : '+details+'\n\nCommence par préciser ton objectif, ta ville et les moyens dont tu disposes, sans communiquer de données personnelles sensibles.':'';
+ const box=$('adviceResult');box.textContent=advice[topic]+extra;box.classList.remove('hidden');
+}
+
+function studyPlan(){let s=$('subject').value,g=$('study').value.trim()||'Relire le cours puis faire des exercices';$('studyResult').textContent='Objectif : '+s+' — '+g+'.';}
+function trip(){let a=$('from').value.trim(),b=$('to').value.trim();$('tripResult').textContent=a&&b?'Trajet préparé : '+a+' → '+b+'. Confirme les horaires, tarifs et conditions directement auprès du transporteur.':'Indique le départ et la destination.';}
+function searchAll(){let q=$('globalSearch').value.trim().toLowerCase();if(!q)return;let found=posts.find(p=>(p.title+' '+p.description+' '+p.location+' '+p.category).toLowerCase().includes(q));if(found){go(['Emploi','Stage'].includes(found.category)?'jobs':'market');return;}let map=[['emploi','jobs'],['stage','jobs'],['travail','jobs'],['commerce','market'],['boutique','market'],['cours','learn'],['concours','learn'],['agriculture','agri'],['transport','transport']];let match=map.find(x=>q.includes(x[0]));if(match)go(match[1]);else alert('Aucun résultat. Essaie emploi, commerce, cours, concours ou transport.');}
+
+function loadAppSettings(){
+ const savedName=localStorage.getItem('mu_profile_name');
+ if(savedName)$('settingsName').value=savedName;
+ $('darkSetting').checked=localStorage.getItem('mu_dark')==='1';
+ document.body.classList.toggle('dark',$('darkSetting').checked);
+ $('notifySetting').checked=localStorage.getItem('mu_notify')==='1';
+ $('languageSetting').value=localStorage.getItem('mu_language')||'fr';
+}
+function saveProfileSettings(){
+ const name=$('settingsName').value.trim();
+ if(!name){$('profileSettingsMsg').textContent='Entre un nom avant d’enregistrer.';return;}
+ localStorage.setItem('mu_profile_name',name);
+ if(currentUser){currentUser.name=name;updateUser();}
+ $('profileSettingsMsg').textContent='Nom affiché enregistré sur cet appareil.';
+}
+function saveLanguageSetting(){
+ const lang=$('languageSetting').value;
+ localStorage.setItem('mu_language',lang);
+ $('languageSettingMsg').textContent=lang==='bm'
+  ?'La traduction complète en bambara sera disponible dans une prochaine version. L’interface reste actuellement en français.'
+  :'Langue sélectionnée : français.';
+}
+function saveDarkSetting(){
+ const enabled=$('darkSetting').checked;
+ localStorage.setItem('mu_dark',enabled?'1':'0');
+ document.body.classList.toggle('dark',enabled);
+}
+function saveNotifySetting(){
+ const enabled=$('notifySetting').checked;
+ localStorage.setItem('mu_notify',enabled?'1':'0');
+ $('notifySettingMsg').textContent=enabled
+  ?'Préférence enregistrée. Les notifications système seront activées lorsqu’un serveur sera connecté.'
+  :'Alertes locales désactivées.';
+}
+function showPrivacyInfo(){
+ $('privacyInfo').textContent='Utilise un mot de passe unique pour chaque service. Ne partage jamais tes codes de connexion. Cette version est une démonstration locale : ne saisis pas de vrai mot de passe.';
+}
+function prepareSupportMessage(){
+ const message=$('supportMessage').value.trim();
+ $('supportResult').textContent=message
+  ?'Signalement préparé dans cette démonstration. Aucun message n’a été envoyé : un service d’assistance devra être connecté.'
+  :'Décris brièvement le problème avant de continuer.';
+}
+
+loadAppSettings();
+updateUser();
+
+// Installation PWA : nécessite une adresse HTTPS publique.
+let installPromptEvent=null;
+window.addEventListener('beforeinstallprompt',event=>{
+ event.preventDefault(); installPromptEvent=event;
+ const btn=document.getElementById('installAppBtn'); if(btn)btn.classList.add('visible');
+});
+const installButton=document.getElementById('installAppBtn');
+if(installButton){installButton.addEventListener('click',async()=>{
+ if(!installPromptEvent){alert('Pour installer MALI UTILE, ouvre le menu Chrome puis choisis « Installer l’application » ou « Ajouter à l’écran d’accueil ».');return;}
+ installPromptEvent.prompt(); await installPromptEvent.userChoice; installPromptEvent=null; installButton.classList.remove('visible');
+});}
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+}
+
+</script>
+</body>
+</html>
